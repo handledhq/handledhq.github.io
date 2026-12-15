@@ -72,6 +72,21 @@
  "priceRange": "$$"
 }</script>
 <link rel="stylesheet" href="assets/site.css?v=hank1">
+<style>
+/* ScrollCraft-style depth, 2026-12-15: back word -> stamp -> Hank cutout, each moving at its own speed on scroll. CSS only, no JS. */
+.hero.depth .depth-word{position:absolute;z-index:0;right:-3vw;top:50%;font:800 clamp(120px,15vw,240px)/.85 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;color:var(--done);opacity:.08;white-space:nowrap;pointer-events:none;user-select:none}
+.hero.depth .wrap>:not(.hank-hero):not(.stamp){position:relative;z-index:1}
+.hero.depth .stamp{z-index:1}.hero.depth .hank-hero{z-index:2;mix-blend-mode:normal}
+@media(max-width:900px){.hero.depth .depth-word{top:auto;bottom:60px;right:auto;left:-2vw;font-size:30vw;opacity:.09}}
+@supports (animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){
+ .hero.depth .depth-word,.hero.depth .hank-hero,.hero.depth .stamp{animation:linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+ .hero.depth .depth-word{animation-name:dw}.hero.depth .hank-hero{animation-name:dh}.hero.depth .stamp{animation-name:ds}
+ @keyframes dw{to{translate:-22vw 12vh}}
+ @keyframes dh{to{translate:0 -7vh;scale:1.06}}
+ @keyframes ds{to{translate:0 14vh;rotate:9deg;scale:1.12}}
+ @media(max-width:900px){.hero.depth .depth-word,.hero.depth .hank-hero{animation-range:25vh 150vh}@keyframes dw{from{translate:28vw 0}to{translate:-48vw 0}}@keyframes dh{to{translate:0 -4vh;scale:1.04}}@keyframes ds{to{rotate:5deg}}}
+}}
+</style>
 <meta property="og:image" content="https://handleditforyou.com/assets/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -95,7 +110,8 @@
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero depth" id="top">
+  <div class="depth-word" aria-hidden="true">HANDLED.</div>
   <div class="wrap">
     <div class="stamp" aria-hidden="true">HANDLED</div>
     <span class="eyebrow">Done-for-you computer work.</span>
@@ -113,7 +129,7 @@
       <span>15 courses rebuilt</span>
       <span>Online store, fully optimized</span>
     </div>
-    <img class="hank-hero" src="assets/hank/hank-hero.jpg?v=1" width="760" height="943" alt="Hank, the Handled raccoon, holding up a red HANDLED stamp" fetchpriority="high">
+    <img class="hank-hero" src="assets/hank/hank-hero-cut.webp?v=1" width="760" height="943" alt="Hank, the Handled raccoon, holding up a red HANDLED stamp" fetchpriority="high">
   </div>
 </header>
 <div class="pillars"><div class="wrap">
